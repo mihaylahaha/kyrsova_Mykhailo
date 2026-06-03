@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: ua.lviv.tariffs.repository.TariffRepositoryTest
+-------------------------------------------------------------------------------
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 34.56 s -- in ua.lviv.tariffs.repository.TariffRepositoryTest

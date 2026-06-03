@@ -1,0 +1,16 @@
+2026-05-15 22:22:53 INFO  MainApp                        - Запуск додатку Mobile Tariff Manager
+2026-05-15 22:22:53 DEBUG DatabaseManager                - Таблиця tariffs перевірена/створена
+2026-05-15 22:22:53 INFO  DatabaseManager                - База даних ініціалізована: jdbc:sqlite:tariffs.db
+2026-05-15 22:22:53 DEBUG TariffServiceImpl              - Отримання всіх тарифів
+2026-05-15 22:22:53 DEBUG TariffRepositoryImpl           - Отримання всіх тарифів
+2026-05-15 22:22:53 INFO  TariffRepositoryImpl           - Отримано 24 тарифів
+2026-05-15 22:22:53 DEBUG TariffServiceImpl              - Отримання всіх тарифів
+2026-05-15 22:22:53 DEBUG TariffRepositoryImpl           - Отримання всіх тарифів
+2026-05-15 22:22:53 INFO  TariffRepositoryImpl           - Отримано 24 тарифів
+2026-05-15 22:22:53 DEBUG TariffRepositoryImpl           - Загальна кількість клієнтів: 4845500
+2026-05-15 22:22:53 DEBUG TariffServiceImpl              - Загальна кількість клієнтів: 4845500
+2026-05-15 22:22:53 INFO  MainController                 - Головне вікно ініціалізовано
+2026-05-15 22:22:54 INFO  MainApp                        - Додаток запущений успішно
+2026-05-15 22:23:22 INFO  MainController                 - Завершення роботи за запитом користувача
+2026-05-15 22:23:22 INFO  MainApp                        - Завершення роботи додатку
+2026-05-15 22:23:22 INFO  DatabaseManager                - З'єднання з базою даних закрито

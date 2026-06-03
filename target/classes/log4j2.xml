@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+
+    <Properties>
+        <Property name="LOG_FILE">logs/app.log</Property>
+    </Properties>
+
+    <Appenders>
+        <RollingFile name="FileAppender" fileName="${LOG_FILE}"
+                     filePattern="logs/app-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy/>
+                <SizeBasedTriggeringPolicy size="5MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="10"/>
+        </RollingFile>
+
+        <SMTP name="MailAppender"
+              to="${bundle:app:smtp.to}"
+              from="${bundle:app:smtp.from}"
+              subject="CRITICAL ERROR – Mobile Tariff Manager"
+              smtpHost="${bundle:app:smtp.host}"
+              smtpPort="${bundle:app:smtp.port}"
+              smtpProtocol="smtp"
+              smtpUsername="${bundle:app:smtp.username}"
+              smtpPassword="${bundle:app:smtp.password}">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5level %logger - %msg%n%throwable"/>
+            <ThresholdFilter level="ERROR" onMatch="ACCEPT" onMismatch="DENY"/>
+            <Property name="mail.smtp.auth">true</Property>
+            <Property name="mail.smtp.starttls.enable">true</Property>
+            <Property name="mail.smtp.ssl.trust">${bundle:app:smtp.host}</Property>
+        </SMTP>
+    </Appenders>
+
+    <Loggers>
+        <Root level="INFO">
+            <AppenderRef ref="FileAppender"/>
+            <AppenderRef ref="MailAppender" level="ERROR"/>
+        </Root>
+    </Loggers>
+
+</Configuration>

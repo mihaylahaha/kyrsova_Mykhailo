@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/22"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ua.lviv.tariffs.ui.MainController"
+            stylesheets="@styles.css">
+
+    <top>
+        <VBox>
+            <!-- ── Dark header: title + CRUD + CSV buttons ── -->
+            <HBox styleClass="header" alignment="CENTER_LEFT" spacing="12">
+                <!-- Logo area -->
+                <VBox spacing="2">
+                    <Label text="📱 Менеджер тарифів" styleClass="app-title"/>
+                    <Label text="Мобільний оператор  ·  Управління тарифними планами"
+                           styleClass="app-subtitle"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- CRUD -->
+                <Button text="＋  Додати"     styleClass="btn-add"    onAction="#onAdd"/>
+                <Button text="✎  Редагувати" styleClass="btn-edit"   onAction="#onEdit"/>
+                <Button text="✕  Видалити"   styleClass="btn-delete" onAction="#onDelete"/>
+
+                <!-- visual separator -->
+                <Region prefWidth="1" minWidth="1" maxWidth="1"
+                        prefHeight="26" minHeight="26" maxHeight="26"
+                        style="-fx-background-color: #2D4A63;"/>
+
+                <!-- CSV -->
+                <Button text="⬆  Імпорт CSV" styleClass="btn-header-csv" onAction="#onImportCsv"/>
+                <Button text="⬇  Експорт CSV" styleClass="btn-header-csv" onAction="#onExportCsv"/>
+            </HBox>
+
+            <!-- ── Quick Search bar ── -->
+            <HBox styleClass="search-bar" alignment="CENTER_LEFT" spacing="10">
+                <Label text="🔍" style="-fx-text-fill: #94A3B8; -fx-font-size: 15px;"/>
+                <TextField fx:id="searchField"
+                           styleClass="quick-search-field"
+                           promptText="Пошук за назвою тарифу..."
+                           HBox.hgrow="ALWAYS"
+                           onKeyReleased="#onApplyFilters"/>
+                <Region prefWidth="16"/>
+                <Label text="Ціна, грн:" styleClass="search-bar-label"/>
+                <TextField fx:id="minFeeField" styleClass="price-field" prefWidth="82"
+                           promptText="від" onKeyReleased="#onApplyFilters"/>
+                <Label text="—" style="-fx-text-fill: #CBD5E1; -fx-font-size: 14px;"/>
+                <TextField fx:id="maxFeeField" styleClass="price-field" prefWidth="82"
+                           promptText="до" onKeyReleased="#onApplyFilters"/>
+                <Button text="✕" styleClass="btn-clear-small" onAction="#onResetAllFilters">
+                    <tooltip><Tooltip text="Скинути всі фільтри"/></tooltip>
+                </Button>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- ── Left Sidebar: Filters & Sorting ── -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="226" spacing="0">
+
+            <!-- Sidebar header -->
+            <HBox styleClass="sidebar-header" alignment="CENTER_LEFT" spacing="8">
+                <Label text="⚙" style="-fx-text-fill: #3B82F6; -fx-font-size: 14px;"/>
+                <Label text="Фільтри та сортування" styleClass="sidebar-header-title"/>
+            </HBox>
+
+            <VBox style="-fx-padding: 16 14 16 14;" spacing="18">
+
+                <!-- Section: Сортування -->
+                <VBox spacing="8">
+                    <HBox alignment="CENTER_LEFT" spacing="6">
+                        <Label text="↕" style="-fx-text-fill: #3B82F6;"/>
+                        <Label text="СОРТУВАННЯ" styleClass="sidebar-section-title"/>
+                    </HBox>
+                    <ComboBox fx:id="sortByBox" styleClass="sidebar-combo" onAction="#onApplyFilters"
+                              maxWidth="Infinity"/>
+                    <HBox spacing="0">
+                        <ToggleButton fx:id="sortAscBtn" text="▲ Зростання"
+                                      styleClass="toggle-btn-left" selected="true"
+                                      onAction="#onApplyFilters" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <toggleGroup>
+                                <ToggleGroup fx:id="sortDirectionGroup"/>
+                            </toggleGroup>
+                        </ToggleButton>
+                        <ToggleButton fx:id="sortDescBtn" text="▼ Спадання"
+                                      styleClass="toggle-btn-right"
+                                      toggleGroup="$sortDirectionGroup"
+                                      onAction="#onApplyFilters" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    </HBox>
+                </VBox>
+
+                <Separator styleClass="sidebar-separator"/>
+
+                <!-- Section: Фільтрація -->
+                <VBox spacing="12">
+                    <HBox alignment="CENTER_LEFT" spacing="6">
+                        <Label text="▼" style="-fx-text-fill: #3B82F6; -fx-font-size: 10px;"/>
+                        <Label text="ФІЛЬТРАЦІЯ" styleClass="sidebar-section-title"/>
+                    </HBox>
+
+                    <!-- Тип тарифу -->
+                    <VBox spacing="4">
+                        <Label text="Тип тарифу" styleClass="sidebar-field-label"/>
+                        <ComboBox fx:id="typeFilterBox" styleClass="sidebar-combo"
+                                  onAction="#onApplyFilters" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <!-- Тип мережі -->
+                    <VBox spacing="4">
+                        <Label text="Тип мережі" styleClass="sidebar-field-label"/>
+                        <ComboBox fx:id="networkFilterBox" styleClass="sidebar-combo"
+                                  onAction="#onApplyFilters" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <!-- Ліміт хвилин -->
+                    <VBox spacing="4">
+                        <Label text="Хвилини (включно)" styleClass="sidebar-field-label"/>
+                        <HBox spacing="6" alignment="CENTER_LEFT">
+                            <TextField fx:id="minMinutesField" styleClass="sidebar-field"
+                                       HBox.hgrow="ALWAYS" promptText="від 0"
+                                       onKeyReleased="#onApplyFilters"/>
+                            <Label text="—" style="-fx-text-fill: #CBD5E1;"/>
+                            <TextField fx:id="maxMinutesField" styleClass="sidebar-field"
+                                       HBox.hgrow="ALWAYS" promptText="до ∞"
+                                       onKeyReleased="#onApplyFilters"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Sidebar footer actions -->
+            <VBox styleClass="sidebar-footer" spacing="8">
+                <Button text="▶  Застосувати" styleClass="btn-sidebar-apply"
+                        onAction="#onApplyFilters" maxWidth="Infinity"/>
+                <Button text="↺  Очистити фільтри" styleClass="btn-sidebar-clear"
+                        onAction="#onResetAllFilters" maxWidth="Infinity"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- ── Center: TabPane with Table & Analytics ── -->
+    <center>
+        <TabPane fx:id="mainTabPane" styleClass="main-tab-pane" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <!-- Tab 1: Table -->
+                <Tab text="🗂  Таблиця тарифів">
+                    <VBox style="-fx-background-color: #EEF2F7; -fx-padding: 14;">
+                        <TableView fx:id="tariffTable" styleClass="main-table" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="typeCol"    text="Тип"           prefWidth="100"/>
+                                <TableColumn fx:id="nameCol"    text="Назва"         prefWidth="170"/>
+                                <TableColumn fx:id="feeCol"     text="Плата, грн"    prefWidth="108"/>
+                                <TableColumn fx:id="clientsCol" text="Клієнтів"      prefWidth="88"/>
+                                <TableColumn fx:id="minutesCol" text="Хвилин"        prefWidth="80"/>
+                                <TableColumn fx:id="dataCol"    text="Інтернет, ГБ"  prefWidth="108"/>
+                                <TableColumn fx:id="smsCol"     text="SMS"           prefWidth="65"/>
+                                <TableColumn fx:id="networkCol" text="Мережа"        prefWidth="82"/>
+                                <TableColumn fx:id="detailsCol" text="Деталі"        prefWidth="220"/>
+                            </columns>
+                            <placeholder>
+                                <Label text="Тарифів немає. Натисніть «＋ Додати», щоб створити перший."/>
+                            </placeholder>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <!-- Tab 2: Analytics Charts -->
+                <Tab text="📊  Графічна аналітика" onSelectionChanged="#onRefreshCharts">
+                    <GridPane hgap="14" vgap="14"
+                              style="-fx-background-color: #EEF2F7; -fx-padding: 14;">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+                        <rowConstraints>
+                            <RowConstraints percentHeight="100"/>
+                        </rowConstraints>
+
+                        <!-- Chart 1: Type Distribution -->
+                        <VBox styleClass="chart-card" GridPane.columnIndex="0">
+                            <Label text="Розподіл тарифів за типами" styleClass="chart-title"/>
+                            <PieChart fx:id="typePieChart" labelsVisible="true"
+                                      legendSide="BOTTOM" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+
+                        <!-- Chart 2: Popularity BarChart -->
+                        <VBox styleClass="chart-card" GridPane.columnIndex="1">
+                            <Label text="Кількість клієнтів за тарифами" styleClass="chart-title"/>
+                            <BarChart fx:id="popularityBarChart" legendVisible="false"
+                                      VBox.vgrow="ALWAYS">
+                                <xAxis>
+                                    <CategoryAxis fx:id="barXAxis" label="Тарифи"/>
+                                </xAxis>
+                                <yAxis>
+                                    <NumberAxis label="Клієнти"/>
+                                </yAxis>
+                            </BarChart>
+                        </VBox>
+                    </GridPane>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+
+    <!-- ── Status bar ── -->
+    <bottom>
+        <HBox styleClass="status-bar" alignment="CENTER_LEFT" spacing="0">
+            <HBox styleClass="status-chip" alignment="CENTER_LEFT" spacing="5">
+                <Label text="👥" style="-fx-font-size: 13px;"/>
+                <Label text="Клієнтів:" styleClass="status-label"/>
+                <Label fx:id="totalClientsLabel" text="0" styleClass="status-value"/>
+            </HBox>
+            <Region prefWidth="18"/>
+            <HBox styleClass="status-chip" alignment="CENTER_LEFT" spacing="5">
+                <Label text="💰" style="-fx-font-size: 13px;"/>
+                <Label text="Середня плата:" styleClass="status-label"/>
+                <Label fx:id="avgFeeLabel" text="0.00 грн" styleClass="status-value"/>
+            </HBox>
+            <Region prefWidth="18"/>
+            <HBox styleClass="status-chip" alignment="CENTER_LEFT" spacing="5">
+                <Label text="📋" style="-fx-font-size: 13px;"/>
+                <Label text="Тарифів:" styleClass="status-label"/>
+                <Label fx:id="countLabel" text="0" styleClass="status-value-accent"/>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Mobile Tariff Manager  v1.0" styleClass="version-text"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

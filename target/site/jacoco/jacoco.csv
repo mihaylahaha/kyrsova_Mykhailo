@@ -1,0 +1,13 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+mobile-tariff-manager,ua.lviv.tariffs.db,DatabaseManager,13,57,1,5,5,19,1,9,0,7
+mobile-tariff-manager,ua.lviv.tariffs.db,TariffDao,12,396,6,24,2,84,6,21,0,11
+mobile-tariff-manager,ua.lviv.tariffs.util,FeeComparator,0,9,0,0,0,2,0,2,0,2
+mobile-tariff-manager,ua.lviv.tariffs.util,LoggerUtil,0,78,1,3,0,23,1,9,0,8
+mobile-tariff-manager,ua.lviv.tariffs.analytics,TariffAnalytics,0,19,0,0,0,8,0,3,0,3
+mobile-tariff-manager,ua.lviv.tariffs.io,CsvFileManager,3,305,3,19,0,59,3,14,0,5
+mobile-tariff-manager,ua.lviv.tariffs.repository,TariffRepository,0,112,0,2,0,39,0,11,0,10
+mobile-tariff-manager,ua.lviv.tariffs.model,PostpaidTariff,0,55,0,2,0,12,0,7,0,6
+mobile-tariff-manager,ua.lviv.tariffs.model,Tariff,0,126,0,0,0,36,0,18,0,18
+mobile-tariff-manager,ua.lviv.tariffs.model,PrepaidTariff,0,51,0,0,0,11,0,6,0,6
+mobile-tariff-manager,ua.lviv.tariffs.model,UnlimitedTariff,0,69,0,2,0,16,0,9,0,8
+mobile-tariff-manager,ua.lviv.tariffs.model,NetworkType,0,27,0,0,0,2,0,1,0,1

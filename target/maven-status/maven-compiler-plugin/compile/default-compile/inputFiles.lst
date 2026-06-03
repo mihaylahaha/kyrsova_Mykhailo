@@ -1,0 +1,16 @@
+E:\Робочий стіл\курсова\src\main\java\ua\lviv\tariffs\analytics\TariffAnalytics.java
+E:\Робочий стіл\курсова\src\main\java\ua\lviv\tariffs\db\DatabaseManager.java
+E:\Робочий стіл\курсова\src\main\java\ua\lviv\tariffs\db\TariffDao.java
+E:\Робочий стіл\курсова\src\main\java\ua\lviv\tariffs\io\CsvFileManager.java
+E:\Робочий стіл\курсова\src\main\java\ua\lviv\tariffs\model\NetworkType.java
+E:\Робочий стіл\курсова\src\main\java\ua\lviv\tariffs\model\PostpaidTariff.java
+E:\Робочий стіл\курсова\src\main\java\ua\lviv\tariffs\model\PrepaidTariff.java
+E:\Робочий стіл\курсова\src\main\java\ua\lviv\tariffs\model\Tariff.java
+E:\Робочий стіл\курсова\src\main\java\ua\lviv\tariffs\model\UnlimitedTariff.java
+E:\Робочий стіл\курсова\src\main\java\ua\lviv\tariffs\repository\TariffRepository.java
+E:\Робочий стіл\курсова\src\main\java\ua\lviv\tariffs\ui\MainApp.java
+E:\Робочий стіл\курсова\src\main\java\ua\lviv\tariffs\ui\MainController.java
+E:\Робочий стіл\курсова\src\main\java\ua\lviv\tariffs\ui\TariffDialog.java
+E:\Робочий стіл\курсова\src\main\java\ua\lviv\tariffs\util\FeeComparator.java
+E:\Робочий стіл\курсова\src\main\java\ua\lviv\tariffs\util\Generated.java
+E:\Робочий стіл\курсова\src\main\java\ua\lviv\tariffs\util\LoggerUtil.java

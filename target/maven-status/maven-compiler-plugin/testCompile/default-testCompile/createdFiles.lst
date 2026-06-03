@@ -1,0 +1,14 @@
+ua\lviv\tariffs\repository\TariffRepositoryTest$1.class
+ua\lviv\tariffs\io\CsvFileManagerTest$1.class
+ua\lviv\tariffs\repository\TariffRepositoryTest$2.class
+ua\lviv\tariffs\io\CsvFileManagerTest.class
+ua\lviv\tariffs\util\FeeComparatorTest.class
+ua\lviv\tariffs\model\TariffModelTest.class
+ua\lviv\tariffs\db\TariffDaoTest.class
+ua\lviv\tariffs\repository\TariffRepositoryTest.class
+ua\lviv\tariffs\repository\TariffRepositoryTest$4.class
+ua\lviv\tariffs\repository\TariffRepositoryTest$5.class
+ua\lviv\tariffs\db\DatabaseManagerTest.class
+ua\lviv\tariffs\util\LoggerUtilTest.class
+ua\lviv\tariffs\repository\TariffRepositoryTest$3.class
+ua\lviv\tariffs\analytics\TariffAnalyticsTest.class

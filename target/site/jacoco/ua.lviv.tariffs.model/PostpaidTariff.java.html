@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="uk"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PostpaidTariff.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">mobile-tariff-manager</a> &gt; <a href="index.source.html" class="el_package">ua.lviv.tariffs.model</a> &gt; <span class="el_source">PostpaidTariff.java</span></div><h1>PostpaidTariff.java</h1><pre class="source lang-java linenums">package ua.lviv.tariffs.model;
+
+import java.util.UUID;
+
+public class PostpaidTariff extends Tariff {
+
+    private int contractMonths;
+
+    public PostpaidTariff(String name, double monthlyFee, int clients,
+                          int minutes, double dataGb, int sms,
+                          NetworkType network, int contractMonths) {
+<span class="fc" id="L12">        super(name, monthlyFee, clients, minutes, dataGb, sms, network);</span>
+<span class="fc" id="L13">        this.contractMonths = contractMonths;</span>
+<span class="fc" id="L14">    }</span>
+
+    public PostpaidTariff(UUID id, String name, double monthlyFee, int clients,
+                          int minutes, double dataGb, int sms,
+                          NetworkType network, int contractMonths) {
+<span class="fc" id="L19">        super(id, name, monthlyFee, clients, minutes, dataGb, sms, network);</span>
+<span class="fc" id="L20">        this.contractMonths = contractMonths;</span>
+<span class="fc" id="L21">    }</span>
+
+<span class="fc" id="L23">    public int getContractMonths() { return contractMonths; }</span>
+    public void setContractMonths(int contractMonths) {
+<span class="fc" id="L25">        this.contractMonths = contractMonths;</span>
+<span class="fc" id="L26">    }</span>
+
+    @Override
+    public double effectiveFee() {
+<span class="fc bfc" id="L30" title="All 2 branches covered.">        if (contractMonths &lt;= 0) return getMonthlyFee();</span>
+<span class="fc" id="L31">        return getMonthlyFee() * 12.0 / contractMonths;</span>
+    }
+
+    @Override
+    public String toString() {
+<span class="fc" id="L36">        return &quot;PostpaidTariff{contractMonths=&quot; + contractMonths + &quot;, base=&quot; + super.toString() + '}';</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

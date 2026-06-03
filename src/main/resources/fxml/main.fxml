@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mobile.ui.MainController"
+            prefWidth="1120" prefHeight="720"
+            stylesheets="@../css/styles.css">
+
+    <top>
+        <VBox>
+            <!-- ── Menu Bar ── -->
+            <MenuBar styleClass="menu-bar">
+                <Menu text="Файл">
+                    <MenuItem text="Вийти" onAction="#handleExit"/>
+                </Menu>
+                <Menu text="Довідка">
+                    <MenuItem text="Про програму" onAction="#handleAbout"/>
+                </Menu>
+            </MenuBar>
+
+            <!-- ── Header: title + action buttons ── -->
+            <HBox styleClass="header" alignment="CENTER_LEFT" spacing="10">
+                <VBox spacing="3">
+                    <Label text="Менеджер тарифів" styleClass="app-title"/>
+                    <Label text="Мобільний оператор  ·  Управління тарифними планами" styleClass="app-subtitle"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="+ Додати"      styleClass="btn-add"     onAction="#handleAdd"/>
+                <Button text="✎ Редагувати"  styleClass="btn-edit"    onAction="#handleEdit"/>
+                <Button text="✕ Видалити"    styleClass="btn-delete"  onAction="#handleDelete"/>
+
+                <Region prefWidth="6"
+                        minWidth="1" maxWidth="1"
+                        style="-fx-background-color: #3B5068;"
+                        minHeight="22" prefHeight="22" maxHeight="22"/>
+
+                <Button text="↑  Ціна"  styleClass="btn-sort" onAction="#handleSortAsc"/>
+                <Button text="↓  Ціна"  styleClass="btn-sort" onAction="#handleSortDesc"/>
+
+                <Region prefWidth="6"
+                        minWidth="1" maxWidth="1"
+                        style="-fx-background-color: #3B5068;"
+                        minHeight="22" prefHeight="22" maxHeight="22"/>
+
+                <Button text="↺  Оновити" styleClass="btn-refresh" onAction="#handleRefresh"/>
+            </HBox>
+
+            <!-- ── Search bar ── -->
+            <HBox styleClass="search-bar" alignment="CENTER_LEFT" spacing="10">
+                <Label text="ПОШУК ЗА АБОНПЛАТОЮ" styleClass="search-label"/>
+                <Label text="від, ₴" styleClass="search-label"/>
+                <TextField fx:id="minFeeField" styleClass="search-field" prefWidth="88" promptText="0"/>
+                <Label text="до, ₴" styleClass="search-label"/>
+                <TextField fx:id="maxFeeField" styleClass="search-field" prefWidth="88" promptText="9999"/>
+                <Button text="  Знайти  " styleClass="btn-search" onAction="#handleSearch"/>
+                <Button text="✕  Скинути" styleClass="btn-clear"  onAction="#handleClearFilter"/>
+                <Region HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- ── Table ── -->
+    <center>
+        <VBox style="-fx-background-color: #EEF2F7; -fx-padding: 18 18 18 18;">
+            <TableView fx:id="tariffTable" styleClass="main-table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId"       text="ID"             prefWidth="55"/>
+                    <TableColumn fx:id="colName"     text="Назва тарифу"   prefWidth="190"/>
+                    <TableColumn fx:id="colType"     text="Тип"            prefWidth="140"/>
+                    <TableColumn fx:id="colFee"      text="Абонплата, ₴"   prefWidth="125"/>
+                    <TableColumn fx:id="colCallRate" text="Дзвінок / хв"   prefWidth="115"/>
+                    <TableColumn fx:id="colSmsRate"  text="SMS, ₴"         prefWidth="90"/>
+                    <TableColumn fx:id="colData"     text="Інтернет, ГБ"   prefWidth="115"/>
+                    <TableColumn fx:id="colClients"  text="Клієнти"        prefWidth="110"/>
+                </columns>
+                <placeholder>
+                    <Label text="Тарифів поки немає. Натисніть «+ Додати», щоб створити перший."/>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- ── Status bar ── -->
+    <bottom>
+        <HBox styleClass="status-bar" alignment="CENTER_LEFT" spacing="6">
+            <Label text="Клієнтів усього:" styleClass="status-text"/>
+            <Label fx:id="statusLabel" text="0" styleClass="status-value"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Mobile Tariff Manager  v1.0" styleClass="version-text"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

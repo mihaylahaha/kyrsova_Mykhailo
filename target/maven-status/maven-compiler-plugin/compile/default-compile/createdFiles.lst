@@ -1,0 +1,17 @@
+ua\lviv\tariffs\model\UnlimitedTariff.class
+ua\lviv\tariffs\repository\TariffRepository.class
+ua\lviv\tariffs\util\FeeComparator.class
+ua\lviv\tariffs\ui\TariffDialog.class
+ua\lviv\tariffs\model\Tariff.class
+ua\lviv\tariffs\ui\MainController$1.class
+ua\lviv\tariffs\model\NetworkType.class
+ua\lviv\tariffs\model\PostpaidTariff.class
+ua\lviv\tariffs\util\Generated.class
+ua\lviv\tariffs\analytics\TariffAnalytics.class
+ua\lviv\tariffs\io\CsvFileManager.class
+ua\lviv\tariffs\db\TariffDao.class
+ua\lviv\tariffs\ui\MainApp.class
+ua\lviv\tariffs\db\DatabaseManager.class
+ua\lviv\tariffs\util\LoggerUtil.class
+ua\lviv\tariffs\ui\MainController.class
+ua\lviv\tariffs\model\PrepaidTariff.class
